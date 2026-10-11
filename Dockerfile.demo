@@ -1,0 +1,10 @@
+FROM kobotoolbox/kpi:2.026.23
+WORKDIR /srv/src/kpi
+COPY kobo/apps/person_registry ./kobo/apps/person_registry
+COPY frontend ./fieldops-frontend
+COPY demo_settings.py ./demo_settings.py
+COPY demo_urls.py ./demo_urls.py
+COPY demo_start.py ./demo_start.py
+ENV DJANGO_SETTINGS_MODULE=demo_settings
+EXPOSE 8000
+CMD ["python","demo_start.py"]
